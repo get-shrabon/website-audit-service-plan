@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --syne: 'Syne', sans-serif;
+    --dm: 'DM Sans', sans-serif;
+    --ink: #0f0e0c;
+    --ink2: #3d3b36;
+    --ink3: #7a7770;
+    --cream: #f8f5ef;
+    --cream2: #ede9e0;
+    --cream3: #e0dbd0;
+    --accent: #c84b2f;
+    --accent2: #e8692b;
+    --green: #1a6b3c;
+    --green-bg: #e8f5ed;
+    --border: rgba(15,14,12,0.12);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--dm); background: var(--cream); color: var(--ink); line-height: 1.6; }
+
+  /* NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: var(--cream); border-bottom: 1px solid var(--border); padding: 0 clamp(1.5rem, 5vw, 4rem); display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .nav-logo { font-family: var(--syne); font-weight: 800; font-size: 18px; color: var(--ink); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-cta { background: var(--ink); color: var(--cream); font-family: var(--dm); font-size: 13px; font-weight: 500; padding: 8px 18px; border-radius: 6px; border: none; cursor: pointer; text-decoration: none; }
+
+  /* SECTIONS */
+  section { padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); max-width: 1100px; margin: 0 auto; }
+  .full-bleed { max-width: none; }
+
+  /* HERO */
+  .hero-wrap { background: var(--ink); padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+  .hero { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(200,75,47,0.2); color: #f4a38a; font-size: 12px; font-weight: 500; font-family: var(--dm); padding: 5px 12px; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: 0.5px; text-transform: uppercase; }
+  .hero h1 { font-family: var(--syne); font-weight: 800; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.08; color: #fff; letter-spacing: -1.5px; margin-bottom: 1.5rem; }
+  .hero h1 em { color: var(--accent2); font-style: normal; }
+  .hero-sub { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 2rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; padding: 13px 26px; font-family: var(--dm); font-size: 14px; font-weight: 500; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.25); padding: 13px 26px; font-family: var(--dm); font-size: 14px; font-weight: 400; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .hero-right { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 2rem; }
+  .hero-card-title { font-family: var(--syne); font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; }
+  .upgrade-step { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .upgrade-step:last-child { border-bottom: none; }
+  .step-dot { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+  .dot-free { background: rgba(200,75,47,0.15); }
+  .dot-paid { background: rgba(232,105,43,0.15); }
+  .dot-impl { background: rgba(26,107,60,0.15); }
+  .dot-ret { background: rgba(255,255,255,0.08); }
+  .step-name { font-family: var(--dm); font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); }
+  .step-range { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .step-arrow { margin-left: auto; color: rgba(255,255,255,0.2); font-size: 14px; }
+
+  /* SECTION TITLES */
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 0.75rem; font-family: var(--dm); }
+  .section-title { font-family: var(--syne); font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -1px; color: var(--ink); line-height: 1.15; margin-bottom: 1rem; }
+  .section-sub { font-size: 16px; color: var(--ink3); max-width: 600px; line-height: 1.75; font-weight: 300; }
+
+  /* WHY THIS SERVICE */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
+  .why-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; }
+  .why-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; font-size: 20px; }
+  .why-icon.green { background: var(--green-bg); color: var(--green); }
+  .why-icon.orange { background: #fef0e8; color: var(--accent2); }
+  .why-icon.red { background: #fdecea; color: #c0392b; }
+  .why-icon.blue { background: #e8f0fe; color: #1a56c4; }
+  .why-card h3 { font-family: var(--syne); font-size: 16px; font-weight: 700; margin-bottom: 0.6rem; color: var(--ink); }
+  .why-card p { font-size: 14px; color: var(--ink3); line-height: 1.7; font-weight: 300; }
+
+  /* STEPS */
+  .steps-wrap { background: var(--cream2); }
+  .steps-inner { max-width: 1100px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+  .steps-grid { margin-top: 3.5rem; display: flex; flex-direction: column; gap: 0; }
+  .step-row { display: grid; grid-template-columns: 60px 1fr; gap: 2rem; align-items: start; padding-bottom: 3rem; position: relative; }
+  .step-row:not(:last-child)::after { content: ''; position: absolute; left: 28px; top: 52px; bottom: 0; width: 1px; background: var(--cream3); }
+  .step-num { width: 44px; height: 44px; background: var(--ink); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--syne); font-weight: 700; font-size: 15px; flex-shrink: 0; position: relative; z-index: 1; }
+  .step-content h3 { font-family: var(--syne); font-weight: 700; font-size: 18px; color: var(--ink); margin-bottom: 0.5rem; }
+  .step-content .step-en { font-size: 14px; color: var(--ink3); font-weight: 300; line-height: 1.7; margin-bottom: 0.6rem; }
+  .step-content .step-bn { font-size: 13px; color: var(--ink2); background: rgba(15,14,12,0.04); padding: 10px 14px; border-radius: 8px; border-left: 3px solid var(--accent2); line-height: 1.7; }
+  .step-tips { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tip-pill { background: #fff; border: 1px solid var(--cream3); border-radius: 20px; font-size: 12px; color: var(--ink2); padding: 4px 12px; display: flex; align-items: center; gap: 5px; }
+  .tip-pill i { font-size: 13px; color: var(--accent); }
+
+  /* AI CANNOT */
+  .ai-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .ai-card { background: var(--ink); border-radius: 14px; padding: 1.75rem; }
+  .ai-card h4 { font-family: var(--syne); font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.9); margin-bottom: 0.5rem; }
+  .ai-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300; }
+  .ai-x { width: 32px; height: 32px; background: rgba(200,75,47,0.2); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; color: var(--accent2); font-size: 16px; }
+
+  /* OUTREACH */
+  .outreach-grid { margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .dm-box { background: var(--ink); border-radius: 16px; padding: 2rem; }
+  .dm-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+  .dm-avatar { width: 36px; height: 36px; background: rgba(232,105,43,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--accent2); font-weight: 600; font-family: var(--syne); }
+  .dm-name { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .dm-title { font-size: 12px; color: rgba(255,255,255,0.4); }
+  .dm-message { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 1.25rem; font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.8; font-weight: 300; font-style: italic; }
+  .dm-label { font-size: 11px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.75rem; font-family: var(--dm); }
+  .target-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .target-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+  .target-item i { font-size: 18px; color: var(--accent); }
+  .target-text strong { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
+  .target-text span { font-size: 12px; color: var(--ink3); }
+
+  /* PRICING */
+  .pricing-wrap { background: var(--ink); }
+  .pricing-inner { max-width: 1100px; margin: 0 auto; padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 4rem); }
+  .pricing-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .price-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.75rem; position: relative; }
+  .price-card.featured { border-color: var(--accent2); background: rgba(232,105,43,0.08); }
+  .featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent2); color: #fff; font-size: 11px; font-weight: 600; font-family: var(--dm); padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+  .price-tier { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.4); margin-bottom: 0.75rem; }
+  .price-amount { font-family: var(--syne); font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.4rem); color: #fff; margin-bottom: 0.25rem; }
+  .price-amount small { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.5); }
+  .price-desc { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.25rem; line-height: 1.6; font-weight: 300; }
+  .price-bn { font-size: 12px; color: rgba(255,200,150,0.7); font-style: italic; margin-bottom: 1.25rem; line-height: 1.6; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .price-features li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.65); }
+  .price-features li i { color: var(--accent2); font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+
+  /* AUDIT CHECKLIST */
+  .audit-grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .audit-card { border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; background: #fff; }
+  .audit-cat { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 1rem; }
+  .audit-card h4 { font-family: var(--syne); font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 1rem; }
+  .audit-items { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .audit-items li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink2); line-height: 1.5; }
+  .audit-items li i { color: var(--accent2); font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+
+  /* CTA FOOTER */
+  .cta-wrap { background: linear-gradient(135deg, var(--accent) 0%, #e8692b 100%); padding: clamp(4rem, 8vw, 6rem) clamp(1.5rem, 5vw, 4rem); text-align: center; }
+  .cta-inner { max-width: 700px; margin: 0 auto; }
+  .cta-inner h2 { font-family: var(--syne); font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 3rem); color: #fff; letter-spacing: -1px; line-height: 1.15; margin-bottom: 1rem; }
+  .cta-inner p { font-size: 16px; color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-weight: 300; }
+  .btn-white { background: #fff; color: var(--accent); border: none; padding: 14px 32px; font-family: var(--dm); font-size: 15px; font-weight: 600; border-radius: 8px; cursor: pointer; display: inline-block; text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .outreach-grid { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Audit<span>Pro</span></div>
+  <a href="#steps" class="nav-cta">Start the Journey</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap full-bleed">
+  <div class="hero">
+    <div>
+      <div class="hero-tag"><i class="ti ti-award" style="font-size:13px"></i> Website & Conversion Audit Service</div>
+      <h1>আমার নতুন<br><em>Freelance Service</em><br>— সম্পূর্ণ প্ল্যান</h1>
+      <p class="hero-sub">From zero to paid client — কীভাবে এই সার্ভিস শুরু করব, স্কিল ভ্যালিডেট করব, ক্লায়েন্ট খুঁজব, এবং ভালো আয় করব তার সম্পূর্ণ রোডম্যাপ।</p>
+      <div class="hero-btns">
+        <a href="#steps" class="btn-primary">Full Execution Plan</a>
+        <a href="#pricing" class="btn-outline">See Pricing</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card-title">Revenue Upgrade Path</div>
+      <div class="upgrade-step">
+        <div class="step-dot dot-free"><i class="ti ti-gift" style="font-size:18px;color:#f4a38a"></i></div>
+        <div><div class="step-name">Free Audit</div><div class="step-range">Lead generation tool</div></div>
+        <i class="ti ti-chevron-right step-arrow"></i>
+      </div>
+      <div class="upgrade-step">
+        <div class="step-dot dot-paid"><i class="ti ti-file-dollar" style="font-size:18px;color:#f4a38a"></i></div>
+        <div><div class="step-name">Paid Audit</div><div class="step-range">$200 – $1,000</div></div>
+        <i class="ti ti-chevron-right step-arrow"></i>
+      </div>
+      <div class="upgrade-step">
+        <div class="step-dot dot-impl"><i class="ti ti-code" style="font-size:18px;color:#6fcf97"></i></div>
+        <div><div class="step-name">Implementation</div><div class="step-range">$500 – $5,000</div></div>
+        <i class="ti ti-chevron-right step-arrow"></i>
+      </div>
+      <div class="upgrade-step">
+        <div class="step-dot dot-ret"><i class="ti ti-repeat" style="font-size:18px;color:rgba(255,255,255,0.5)"></i></div>
+        <div><div class="step-name">Monthly Retainer</div><div class="step-range">$200 – $1,500/mo</div></div>
+        <i class="ti ti-chevron-right step-arrow"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY THIS SERVICE -->
+<section>
+  <div class="section-label">Why This Service?</div>
+  <h2 class="section-title">কেন Website Audit সার্ভিস বেছে নিলাম</h2>
+  <p class="section-sub">Development বা SEO বলার চেয়ে "আপনার সাইটে ৭টা সমস্যা আছে" বলা অনেক বেশি কার্যকর। এই সার্ভিসটা কেন সেরা পছন্দ তার কারণগুলো:</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon orange"><i class="ti ti-eye"></i></div>
+      <h3>Value Before Money</h3>
+      <p>Free audit দিয়ে শুরু করা যায়, টাকা চাওয়ার আগেই ক্লায়েন্ট বুঝতে পারে আপনি কী জানেন। Cold DM-এ reply পাওয়া অনেক সহজ হয়।</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon green"><i class="ti ti-trending-up"></i></div>
+      <h3>Natural Upgrade Path</h3>
+      <p>Free → Paid Audit → Implementation → Retainer। একটা ক্লায়েন্ট থেকেই $500 থেকে $6,500+ আয় সম্ভব, কারণ trust আগেই তৈরি হয়।</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon red"><i class="ti ti-robot-off"></i></div>
+      <h3>AI Replace করতে পারে না</h3>
+      <p>AI checklist বানাতে পারে, কিন্তু business goals বুঝতে পারে না, conversion leak identify করতে পারে না, ROI দিয়ে prioritize করতে পারে না।</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon blue"><i class="ti ti-messages"></i></div>
+      <h3>Easiest Cold Outreach</h3>
+      <p>LinkedIn এ "I found 9 issues costing you leads" বললে কেউ ignore করে না। "I build React websites" বললে কেউ reply করে না — এটাই পার্থক্য।</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTION STEPS -->
+<div class="steps-wrap full-bleed" id="steps">
+  <div class="steps-inner">
+    <div class="section-label">Execution Plan</div>
+    <h2 class="section-title">Step-by-Step: শূন্য থেকে শুরু করার পূর্ণ প্ল্যান</h2>
+    <p class="section-sub">প্রতিটা ধাপ কী করতে হবে, কেন করতে হবে — বাংলা ও ইংরেজিতে বিস্তারিত।</p>
+    <div class="steps-grid">
+
+      <!-- STEP 1 -->
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Service Practice — নিজে Practice করা</h3>
+          <p class="step-en">Before approaching any client, audit 5–10 real websites yourself. Pick businesses from your target niche — SaaS, agencies, coaches — and record Loom videos as if they were real clients. Focus on CTA clarity, hero section, nav UX, page speed (GTmetrix/PageSpeed), trust signals, and lead forms.</p>
+          <p class="step-bn">ক্লায়েন্টের কাছে যাওয়ার আগে নিজের দক্ষতা তৈরি করতে হবে। ৫-১০টা real business website বেছে নাও এবং Loom দিয়ে screen record করে audit করো। প্রতিটা সাইটে দেখো — CTA আছে কিনা, hero section কেমন, navigation confusing কিনা, page speed কত, testimonial আছে কিনা, lead form কাজ করছে কিনা।</p>
+          <div class="step-tips">
+            <span class="tip-pill"><i class="ti ti-tool"></i> GTmetrix</span>
+            <span class="tip-pill"><i class="ti ti-tool"></i> PageSpeed Insights</span>
+            <span class="tip-pill"><i class="ti ti-video"></i> Loom Screen Record</span>
+            <span class="tip-pill"><i class="ti ti-list-check"></i> Audit Checklist তৈরি করো</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Skill Validation — নিজের দক্ষতা যাচাই করা</h3>
+          <p class="step-en">Turn your practice audits into a mini-portfolio. Post a 3–5 minute Loom audit of a public website on LinkedIn with a clear insight — "This SaaS site is losing leads because…" This proves competence publicly without asking for work. Engagement = validation.</p>
+          <p class="step-bn">Practice করা audits গুলো ব্যবহার করে LinkedIn এ একটা public post দাও। কোনো real website-এর ৩-৫ মিনিটের Loom audit পোস্ট করো, যেমন — "এই SaaS কোম্পানির site থেকে leads যাচ্ছে কারণ..." — এতে আপনার দক্ষতা প্রমাণিত হয়, কাজ না চাইলেও মানুষ recognize করবে।</p>
+          <div class="step-tips">
+            <span class="tip-pill"><i class="ti ti-brand-linkedin"></i> LinkedIn Post</span>
+            <span class="tip-pill"><i class="ti ti-star"></i> ২-৩টা Best Audit রাখো</span>
+            <span class="tip-pill"><i class="ti ti-file-cv"></i> Portfolio Page বানাও</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Client Finding — ক্লায়েন্ট খোঁজা</h3>
+          <p class="step-en">Use LinkedIn search. Filter by: Founder / CEO / Marketing Director at SaaS, Agency, B2B Services, Consulting, or Coaching companies with 10–200 employees. Their websites are often neglected — they are building product or serving clients, not optimizing their own site. That's your opening.</p>
+          <p class="step-bn">LinkedIn এ search করো। Filter: Founder, CEO, Marketing Director। Company type: SaaS, Agency, B2B Service, Coach। ১০-২০০ জন employee। এই মানুষগুলো product বানাতে বা ক্লায়েন্ট সার্ভ করতে এতটাই ব্যস্ত যে নিজেদের website নিয়ে ভাবার সময় নেই — এটাই তোমার সুযোগ।</p>
+          <div class="step-tips">
+            <span class="tip-pill"><i class="ti ti-search"></i> LinkedIn Search Filter</span>
+            <span class="tip-pill"><i class="ti ti-users"></i> SaaS / Agency / Coach</span>
+            <span class="tip-pill"><i class="ti ti-building"></i> 10–200 employees</span>
+            <span class="tip-pill"><i class="ti ti-list"></i> ৫০ জনের target list</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Client Approach — কীভাবে Approach করবে</h3>
+          <p class="step-en">Do NOT pitch services. First, actually visit their website and find 3–5 real issues. Then record a 3–5 min Loom showing those issues. Send a short, curiosity-driven DM — no selling, no long pitch. The message creates curiosity, the video delivers value, and the call closes the deal.</p>
+          <p class="step-bn">সরাসরি সার্ভিস pitch করবে না। আগে তাদের website ভিজিট করো, ৩-৫টা real সমস্যা খুঁজে বের করো, Loom এ রেকর্ড করো। তারপর short DM পাঠাও। কোনো বিক্রির ভাষা নয়, শুধু curiosity তৈরি করো।</p>
+          <div class="step-tips">
+            <span class="tip-pill"><i class="ti ti-video"></i> Loom Free Audit Record</span>
+            <span class="tip-pill"><i class="ti ti-message-circle"></i> Short DM পাঠাও</span>
+            <span class="tip-pill"><i class="ti ti-ban"></i> Never Pitch First</span>
+            <span class="tip-pill"><i class="ti ti-phone"></i> Discovery Call Book করো</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Pricing Setup — Pricing কীভাবে ঠিক করবে</h3>
+          <p class="step-en">Start low to build social proof — first 2–3 paid audits at $100–$200. Then raise to market rate ($300–$800) after getting testimonials. Always present as a package: "Audit → prioritized fix list → optional implementation." Never quote hourly at the start — projects feel unpredictable.</p>
+          <p class="step-bn">শুরুতে কম দামে নাও (২-৩টা) social proof তৈরির জন্য, $১০০-$২০০ তে। Testimonial পেলে দাম বাড়াও। সবসময় package হিসেবে present করো: Audit + Fix Priority List + Optional Implementation। কখনো hourly rate দিয়ে শুরু করো না।</p>
+          <div class="step-tips">
+            <span class="tip-pill"><i class="ti ti-currency-dollar"></i> শুরুতে $100-200</span>
+            <span class="tip-pill"><i class="ti ti-star"></i> Testimonial জমা করো</span>
+            <span class="tip-pill"><i class="ti ti-package"></i> Package হিসেবে sell করো</span>
+            <span class="tip-pill"><i class="ti ti-arrow-up"></i> ধীরে দাম বাড়াও</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <h3>Implementation Upsell — কাজের সুযোগ বাড়ানো</h3>
+          <p class="step-en">After delivering an audit, you now have context the client trusts you. Say: "I can fix these issues for you — I'll handle the WordPress/Next.js changes, performance optimization, and CTA rewrites. Estimated $800–$2,000." This is where your real technical skills (React, WordPress, Next.js) generate serious money.</p>
+          <p class="step-bn">Audit deliver করার পর ক্লায়েন্টের trust অর্জন হয়। তখন বলো: "আমি এই সমস্যাগুলো fix করে দিতে পারি — WordPress/Next.js changes, performance fix, CTA rewrite। খরচ হবে $৮০০-২০০০।" এখানেই তোমার React, WordPress, Next.js skill কাজে আসে এবং বড় আয় হয়।</p>
+          <div class="step-tips">
+            <span class="tip-pill"><i class="ti ti-brand-nextjs"></i> Next.js / React</span>
+            <span class="tip-pill"><i class="ti ti-brand-wordpress"></i> WordPress</span>
+            <span class="tip-pill"><i class="ti ti-speakerphone"></i> Monthly Retainer Offer</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- AI CANNOT -->
+<section>
+  <div class="section-label">Your Competitive Edge</div>
+  <h2 class="section-title">AI যা পারে না — তুমি যা পারো</h2>
+  <p class="section-sub">AI একটা checklist বানাতে পারে। কিন্তু client-এর business বুঝে real judgment দেওয়া — এটা মানুষের কাজ।</p>
+  <div class="ai-grid">
+    <div class="ai-card">
+      <div class="ai-x"><i class="ti ti-brain"></i></div>
+      <h4>Business Goals বোঝা</h4>
+      <p>AI জানে না এই SaaS-এর primary conversion goal কী — lead form নাকি free trial। তুমি ৫ মিনিট research এ বুঝে ফেলতে পারো।</p>
+    </div>
+    <div class="ai-card">
+      <div class="ai-x"><i class="ti ti-search-dollar"></i></div>
+      <h4>Conversion Leak Identify</h4>
+      <p>Heatmap + analytics + user journey বুঝে real conversion leak ধরা AI-এর পক্ষে সম্ভব না। এটা expert judgment।</p>
+    </div>
+    <div class="ai-card">
+      <div class="ai-x"><i class="ti ti-chart-bar"></i></div>
+      <h4>ROI দিয়ে Prioritize</h4>
+      <p>কোন fix আগে করবে — page speed নাকি CTA rewrite? Business context জানলেই এই উত্তর দেওয়া যায়।</p>
+    </div>
+    <div class="ai-card">
+      <div class="ai-x"><i class="ti ti-user-check"></i></div>
+      <h4>Competitor Comparison</h4>
+      <p>Competitor-এর সাথে তুলনা করে gap বের করা, industry benchmark বোঝা — এটা strategic human work।</p>
+    </div>
+  </div>
+</section>
+
+<!-- OUTREACH -->
+<section>
+  <div class="section-label">Outreach Strategy</div>
+  <h2 class="section-title">LinkedIn DM এবং Ideal Target</h2>
+  <p class="section-sub">কাকে message করবে, কী বলবে — proven DM template এবং target profile।</p>
+  <div class="outreach-grid">
+    <div>
+      <p class="section-label" style="margin-bottom:0.5rem">DM Template (Copy this)</p>
+      <div class="dm-box">
+        <div class="dm-header">
+          <div class="dm-avatar">Y</div>
+          <div><div class="dm-name">You → John Smith</div><div class="dm-title">Founder, Acme SaaS</div></div>
+        </div>
+        <div class="dm-label">Your LinkedIn DM:</div>
+        <div class="dm-message">
+          "Hi John,<br><br>
+          I was reviewing your website and noticed a few conversion and UX issues that may be affecting lead generation.<br><br>
+          I recorded a quick 4-minute audit video showing the opportunities I found.<br><br>
+          Happy to send it over if interested."
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--ink3);margin-top:0.75rem;font-style:italic">Short. No selling. Curiosity-driven. Works.</p>
+    </div>
+    <div>
+      <p class="section-label" style="margin-bottom:1rem">Ideal LinkedIn Targets</p>
+      <ul class="target-list">
+        <li class="target-item"><i class="ti ti-user-circle"></i><div class="target-text"><strong>Founder / CEO</strong><span>SaaS, Agency, Consultancy</span></div></li>
+        <li class="target-item"><i class="ti ti-speakerphone"></i><div class="target-text"><strong>Marketing Director</strong><span>B2B, Tech, Service Companies</span></div></li>
+        <li class="target-item"><i class="ti ti-building-store"></i><div class="target-text"><strong>Agency Owner</strong><span>Digital, Creative, Growth Agencies</span></div></li>
+        <li class="target-item"><i class="ti ti-school"></i><div class="target-text"><strong>Coach / Consultant</strong><span>Business, Career, Executive</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIT CHECKLIST -->
+<section>
+  <div class="section-label">What You Audit</div>
+  <h2 class="section-title">Audit-এ কী কী দেখবে</h2>
+  <p class="section-sub">Loom video-তে এই ৪টা এলাকায় সমস্যা দেখাও — প্রতিটা business owner-এর কাছে directly relevant।</p>
+  <div class="audit-grid">
+    <div class="audit-card">
+      <div class="audit-cat">Homepage</div>
+      <h4>Hero & CTA Issues</h4>
+      <ul class="audit-items">
+        <li><i class="ti ti-point"></i>Weak or missing CTA button</li>
+        <li><i class="ti ti-point"></i>Hero headline unclear value prop</li>
+        <li><i class="ti ti-point"></i>Confusing navigation structure</li>
+        <li><i class="ti ti-point"></i>Above-the-fold cluttered or empty</li>
+      </ul>
+    </div>
+    <div class="audit-card">
+      <div class="audit-cat">Performance</div>
+      <h4>Speed & Technical</h4>
+      <ul class="audit-items">
+        <li><i class="ti ti-point"></i>Large uncompressed images</li>
+        <li><i class="ti ti-point"></i>Render-blocking scripts</li>
+        <li><i class="ti ti-point"></i>No lazy loading</li>
+        <li><i class="ti ti-point"></i>Poor Core Web Vitals score</li>
+      </ul>
+    </div>
+    <div class="audit-card">
+      <div class="audit-cat">Trust Signals</div>
+      <h4>Social Proof & Trust</h4>
+      <ul class="audit-items">
+        <li><i class="ti ti-point"></i>No testimonials visible</li>
+        <li><i class="ti ti-point"></i>Missing logos / case studies</li>
+        <li><i class="ti ti-point"></i>No security badges</li>
+        <li><i class="ti ti-point"></i>Outdated copyright year</li>
+      </ul>
+    </div>
+    <div class="audit-card">
+      <div class="audit-cat">Lead Generation</div>
+      <h4>Conversion & Forms</h4>
+      <ul class="audit-items">
+        <li><i class="ti ti-point"></i>Contact form broken or hidden</li>
+        <li><i class="ti ti-point"></i>No lead magnet offered</li>
+        <li><i class="ti ti-point"></i>No free trial / demo CTA</li>
+        <li><i class="ti ti-point"></i>Exit intent not captured</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<div class="pricing-wrap full-bleed" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label" style="color:#f4a38a">Pricing Structure</div>
+    <h2 class="section-title" style="color:#fff">Pricing কীভাবে Set করবে</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.55)">শুরুতে কম রাখো, testimonial নিয়ে বাড়াও। প্রতিটা tier-এর সাথে value বাড়ে।</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Tier 0 — Entry</div>
+        <div class="price-amount">Free</div>
+        <div class="price-desc">Lead generation tool. First 5–10 audits করো free-তে practice ও trust build করতে।</div>
+        <div class="price-bn">প্রথমে free দিয়ে শুরু, নিজের দক্ষতা প্রমাণ করো</div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>3–5 min Loom video</li>
+          <li><i class="ti ti-check"></i>Homepage issues identified</li>
+          <li><i class="ti ti-check"></i>No fix list included</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="featured-badge">Start Here</div>
+        <div class="price-tier">Tier 1 — Starter</div>
+        <div class="price-amount">$200 <small>– $500</small></div>
+        <div class="price-desc">Full audit with prioritized fix list. First 2–3 paid projects এখানেই নাও social proof এর জন্য।</div>
+        <div class="price-bn">প্রথম ২-৩টা paid কাজ এখানে করো, testimonial জমাও</div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Full site audit (all 4 areas)</li>
+          <li><i class="ti ti-check"></i>Prioritized fix list (PDF)</li>
+          <li><i class="ti ti-check"></i>15-min walkthrough call</li>
+          <li><i class="ti ti-check"></i>Quick win suggestions</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Tier 2 — Pro</div>
+        <div class="price-amount">$500 <small>– $1,000</small></div>
+        <div class="price-desc">Deep audit + competitor analysis + implementation roadmap. Market rate after 3–5 testimonials.</div>
+        <div class="price-bn">Testimonial পেলে এই দামে যাও, competitor analysis add করো</div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>Everything in Starter</li>
+          <li><i class="ti ti-check"></i>Competitor comparison</li>
+          <li><i class="ti ti-check"></i>30-min strategy call</li>
+          <li><i class="ti ti-check"></i>Implementation roadmap</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Tier 3 — Implementation</div>
+        <div class="price-amount">$500 <small>– $5K+</small></div>
+        <div class="price-desc">Fix everything found in the audit. WordPress / Next.js / React — তোমার technical skill এখানে কাজে আসে।</div>
+        <div class="price-bn">Audit করার পর implementation upsell করো — এটাই বড় টাকা</div>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i>All audit fixes implemented</li>
+          <li><i class="ti ti-check"></i>Performance optimization</li>
+          <li><i class="ti ti-check"></i>CTA & UX improvements</li>
+          <li><i class="ti ti-check"></i>Monthly retainer option</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap full-bleed">
+  <div class="cta-inner">
+    <h2>এখনই শুরু করো।<br>First Client = First Audit.</h2>
+    <p>আজকে ৩টা website বেছে নাও, Loom খোলো, record করো। এই একটা কাজ তোমার পুরো freelance journey শুরু করে দেবে।</p>
+    <a href="#steps" class="btn-white">Full Plan দেখো আবার →</a>
+  </div>
+</div>
+
+</body>
+</html>
